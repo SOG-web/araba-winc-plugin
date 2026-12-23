@@ -1,0 +1,329 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "araba.lang",
+  "name": "Araba",
+  "version": "0.1.0",
+  "winc": ">=0.3.978",
+  "description": "Language support for Araba \u2014 .ara/.aon registration, araba-lsp, check/build/run/test commands",
+  "license": "MIT",
+  "permissions": [
+    "process",
+    {
+      "kind": "process",
+      "command": "araba"
+    },
+    {
+      "kind": "process",
+      "command": "araba-lsp"
+    },
+    {
+      "kind": "process",
+      "command": "araba-dap"
+    }
+  ],
+  "problemPatterns": {
+    "araba": {
+      "regexp": "^\\s*-->\\s+(.+?):(\\d+):(\\d+)$",
+      "file": 1,
+      "line": 2,
+      "column": 3,
+      "message": 1
+    }
+  },
+  "requires": [
+    {
+      "program": "araba",
+      "message": "The araba compiler is required for the check, build, run and test commands. Install Araba and put araba on PATH."
+    },
+    {
+      "program": "araba-lsp",
+      "message": "The araba-lsp language server is required for diagnostics and editor features. Install Araba and put araba-lsp on PATH."
+    },
+    {
+      "program": "araba-dap",
+      "message": "The araba-dap debug adapter is required only for debugging. Install Araba and put araba-dap on PATH."
+    }
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "araba",
+        "name": "Araba",
+        "grammar": "grammars/araba.syntax",
+        "extensions": [
+          "ara",
+          "aon"
+        ],
+        "fileNames": [
+          "araba.aon"
+        ],
+        "lineComments": [
+          "//"
+        ],
+        "blockComments": [
+          [
+            "/*",
+            "*/"
+          ]
+        ],
+        "indentUnit": "    ",
+        "indentAfter": [
+          "{",
+          "[",
+          "("
+        ],
+        "singleQuotes": true,
+        "editor": {
+          "tabWidth": 4,
+          "insertSpaces": true
+        },
+        "folding": {
+          "imports": "^\\s*const\\s+[A-Za-z_]\\w*\\s*=\\s*@import\\("
+        }
+      }
+    ],
+    "languageServers": [
+      {
+        "language": "araba",
+        "command": "araba-lsp",
+        "localBin": [
+          "zig-out/bin"
+        ]
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "araba",
+        "language": "araba",
+        "command": "araba-dap",
+        "localBin": [
+          "zig-out/bin"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "araba",
+        "path": "snippets/araba.json"
+      }
+    ],
+    "commands": [
+      {
+        "id": "run-file",
+        "title": "Araba: Run File",
+        "shell": false,
+        "command": "araba",
+        "args": [
+          "run",
+          "${file:path}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "ara"
+          ]
+        },
+        "problemPattern": "araba"
+      },
+      {
+        "id": "check-file",
+        "title": "Araba: Check File",
+        "shell": false,
+        "command": "araba",
+        "args": [
+          "check",
+          "${file:path}"
+        ],
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "extensions": [
+            "ara",
+            "aon"
+          ]
+        },
+        "problemPattern": "araba"
+      },
+      {
+        "id": "check",
+        "title": "Araba: Check Package",
+        "shell": false,
+        "command": "araba",
+        "args": [
+          "check"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": {
+          "projectFiles": [
+            "araba.aon"
+          ]
+        },
+        "problemPattern": "araba"
+      },
+      {
+        "id": "build",
+        "title": "Araba: Build Package",
+        "shell": false,
+        "command": "araba",
+        "args": [
+          "build"
+        ],
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": {
+          "projectFiles": [
+            "araba.aon"
+          ]
+        },
+        "problemPattern": "araba"
+      },
+      {
+        "id": "build-run",
+        "title": "Araba: Build and Run Package",
+        "shell": false,
+        "command": "araba",
+        "args": [
+          "build",
+          "run"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": [
+            "araba.aon"
+          ]
+        },
+        "problemPattern": "araba"
+      },
+      {
+        "id": "test",
+        "title": "Araba: Test Package",
+        "shell": false,
+        "command": "araba",
+        "args": [
+          "build",
+          "test"
+        ],
+        "cwd": "${project:root}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "projectFiles": [
+            "araba.aon"
+          ]
+        },
+        "problemPattern": "araba"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+alt+n",
+        "command": "araba.lang.run-file",
+        "language": "araba"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "araba.lang.run-file",
+        "where": "toolbar",
+        "title": "Araba: Run File",
+        "icon": "winc:run",
+        "when": {
+          "languages": [
+            "araba"
+          ]
+        }
+      },
+      {
+        "command": "araba.lang.check",
+        "where": "toolbar",
+        "title": "Araba: Check Package",
+        "icon": "winc:check",
+        "when": {
+          "languages": [
+            "araba"
+          ],
+          "projectFiles": [
+            "araba.aon"
+          ]
+        }
+      },
+      {
+        "command": "araba.lang.test",
+        "where": "toolbar",
+        "title": "Araba: Test Package",
+        "icon": "winc:test",
+        "when": {
+          "languages": [
+            "araba"
+          ],
+          "projectFiles": [
+            "araba.aon"
+          ]
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "araba.lang.run-file",
+        "where": [
+          "file",
+          "tab",
+          "editor"
+        ],
+        "when": {
+          "extensions": [
+            "ara"
+          ]
+        }
+      },
+      {
+        "command": "araba.lang.check-file",
+        "where": [
+          "file",
+          "tab",
+          "editor"
+        ],
+        "when": {
+          "extensions": [
+            "ara",
+            "aon"
+          ]
+        }
+      },
+      {
+        "command": "araba.lang.check",
+        "where": [
+          "folder"
+        ]
+      },
+      {
+        "command": "araba.lang.build",
+        "where": [
+          "folder"
+        ]
+      },
+      {
+        "command": "araba.lang.build-run",
+        "where": [
+          "folder"
+        ]
+      },
+      {
+        "command": "araba.lang.test",
+        "where": [
+          "folder"
+        ]
+      }
+    ]
+  }
+}

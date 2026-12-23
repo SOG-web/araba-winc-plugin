@@ -1,0 +1,84 @@
+# Araba (Ara) runtime grammar for Winc (limn DSL, see
+# DEEIX-AI/Winc crates/winc-syntax/languages/README.md).
+# Ported from editors/vscode/syntaxes/araba.tmLanguage.json (patterns),
+# editors/zed/languages/araba/highlights.scm (captures), and the keyword
+# table in docs/language-reference/surface.mdx (derived from
+# compiler/lexer/tokens.zig). Keep those in sync when the surface changes.
+language araba
+name Araba
+extensions ara aon
+files araba.aon
+comment line "//"
+comment block "/*" "*/" nested
+
+keywords keyword
+  fn pub as struct extern switch enum union error where refine return const var
+  if else guard select while loop break continue orelse and or try catch defer
+  errdefer move mut drop forget asm trait interface impl for type extend dyn open
+  linear packed virtual override final private trust unchecked test comptime
+keywords builtin
+  true false null
+keywords type
+  void bool anyerror u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize
+  f16 f32 f64 f128 c_int c_uint c_long c_ulong c_char c_void c_long_double
+role word capitalized -> type
+role word after struct enum union error trait interface refine -> type
+role word before ( -> function
+
+mode code
+  @spaces
+  /\/\*/   comment push block-comment
+  /\/\/.*/   comment
+  /r"""/   string push raw-triple
+  /"""/   string push triple
+  /r"/   string push raw
+  /f"/   string push format
+  /"/   string push double
+  /'(?:\\.|[^'\\])'/   string
+  /@"(?:\\.|[^"\\])*"/   string
+  /@\([^()]*(\([^()]*\)[^()]*)*\)/   decorator
+  /@[A-Za-z_][A-Za-z0-9_]*/   decorator
+  /lua\s*\{/   keyword embed lua
+  /0[xX][0-9a-fA-F_]+/   number
+  /0[bB][01_]+/   number
+  /0[oO][0-7_]+/   number
+  /[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9_]+)?/   number
+  /[A-Za-z_\xc0-\xff][A-Za-z0-9_\x80-\xff]*/   word
+
+mode block-comment kind comment
+  /\/\*/   comment push block-comment
+  /\*\//   comment pop
+  /[^*]+/   comment
+
+mode double kind string
+  /\\./   escape
+  /"[cwd]?/   string pop
+  /[^"\\]+/   string
+
+mode raw kind string
+  /"[cwd]?/   string pop
+  /[^"]+/   string
+
+mode triple kind string
+  /"""/   string pop
+  /\\./   escape
+  /[^"\\]+/   string
+  /"/   string
+
+mode raw-triple kind string
+  /"""/   string pop
+  /[^"]+/   string
+  /"/   string
+
+mode format kind string
+  /\\./   escape
+  /\{/   interpolation push interp
+  /"/   string pop
+  /[^"\\{]+/   string
+
+mode interp kind interpolation base code
+  /\{/   interpolation open
+  /\}/   interpolation close
+
+fragment spaces
+  /[ \t]+/   skip

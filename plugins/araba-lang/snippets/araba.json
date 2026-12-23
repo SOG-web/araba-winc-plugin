@@ -1,0 +1,47 @@
+{
+  "Function": {
+    "prefix": ["fn"],
+    "body": [
+      "fn ${1:name}(${2}) ${3:void} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Function declaration"
+  },
+  "Public function": {
+    "prefix": ["pubfn", "pfn"],
+    "body": [
+      "pub fn ${1:name}(${2}) ${3:Ret} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Public function declaration"
+  },
+  "Test": {
+    "prefix": ["test"],
+    "body": [
+      "test \"${1:name}\" {",
+      "    $0",
+      "}"
+    ],
+    "description": "In-file test block"
+  },
+  "Struct": {
+    "prefix": ["struct"],
+    "body": [
+      "const ${1:Name} = struct {",
+      "    ${2:field}: ${3:type},",
+      "};"
+    ],
+    "description": "Named struct container"
+  },
+  "If": {
+    "prefix": ["if"],
+    "body": [
+      "if (${1:condition}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "If block"
+  }
+}
