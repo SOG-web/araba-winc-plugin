@@ -122,6 +122,28 @@ external command for `.ara` files, set it yourself in the user config
   enforced in CI (`tools/winc_plugin_check.py`); full visual verification
   in the GUI is a manual pass (load the dev plugin, open a project, walk
   diagnostics/completion/hover/format/debug once).
-- Publishing to the Winc Registry is prepared (id `araba.lang`, semver,
-  LICENSE/README/CHANGELOG) but not yet submitted: registry CI must fetch
-  the pinned source commit, which requires this repository to be public.
+## Publishing and the public mirror (read before editing)
+
+**Canonical source is this folder (`editors/winc/` in the Araba repo).**
+Agents must never edit the mirror directly.
+
+Because the Araba repository is private and registry CI fetches a pinned
+commit, the plugin is mirrored at
+<https://github.com/SOG-web/araba-winc-plugin> under
+`plugins/araba-lang/`. The Winc Registry registration is
+[DEEIX-AI/winc-registry#54](https://github.com/DEEIX-AI/winc-registry/pull/54)
+(`plugins/araba.lang.toml` pinning version `0.1.0` to a mirror commit;
+merge pending maintainer review at time of writing).
+
+To release a change:
+
+1. Edit and validate here first (`winc plugin check editors/winc`, bump
+   `version` in `plugin.json`, add a `CHANGELOG.md` entry).
+2. Copy this folder over `plugins/araba-lang/` in the mirror repo and run
+   `winc plugin check` there too.
+3. Commit in the mirror, then open an update PR to winc-registry with the
+   new version and full commit SHA in `plugins/araba.lang.toml`.
+
+Keeping the pin accurate matters: the registry verifies downloaded files
+against the pinned commit, so an unmirrored edit here ships nothing, and a
+mirror edit that bypasses this folder forks the grammar/manifest history.
