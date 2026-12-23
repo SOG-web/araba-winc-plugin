@@ -4,24 +4,12 @@
   "type": "declarative",
   "id": "araba.lang",
   "name": "Araba",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "winc": ">=0.3.978",
   "description": "Language support for Araba \u2014 .ara/.aon registration, araba-lsp, check/build/run/test commands",
   "license": "MIT",
   "permissions": [
-    "process",
-    {
-      "kind": "process",
-      "command": "araba"
-    },
-    {
-      "kind": "process",
-      "command": "araba-lsp"
-    },
-    {
-      "kind": "process",
-      "command": "araba-dap"
-    }
+    "process"
   ],
   "problemPatterns": {
     "araba": {
@@ -236,7 +224,7 @@
         "command": "araba.lang.run-file",
         "where": "toolbar",
         "title": "Araba: Run File",
-        "icon": "winc:run",
+        "icon": "icons/araba.svg",
         "when": {
           "languages": [
             "araba"

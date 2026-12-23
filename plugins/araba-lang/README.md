@@ -33,7 +33,11 @@ From a checkout of the Araba repository:
    *Plugins*, and (for debugging) *Debugger*.
 2. **Settings → Plugins → Add Plugin → Load Development Plugin**, and pick
    this `editors/winc/` folder.
-3. Enable the plugin and approve the programs it requests.
+3. Enable the plugin and approve its `process` permission (shown as any
+   program). Winc only activates the debug adapter when that blanket grant
+   is approved — approving only the individual `araba*` programs leaves the
+   adapter flagged as uncovered on this page. The grant covers exactly the
+   commands, server, and adapter declared in `plugin.json`.
 4. Open an Araba project and accept the per-project language-server prompt
    (or turn on *Start Language Servers for All Projects*).
 
@@ -110,6 +114,12 @@ external command for `.ara` files, set it yourself in the user config
 
 ## Known limits
 
+- File-tree icons: Winc draws built-in glyphs per extension and plugin
+  manifests cannot contribute file icons, so `.ara`/`.aon` files show the
+  generic code glyph until the upstream glyph table gains an `ARA` entry
+  (DEEIX-AI/Winc#2693, PR #2694, colors derived from
+  `editors/vscode/icons/araba-file.svg`). The plugin's Run button already
+  uses the proper Araba icon from `icons/araba.svg`.
 - Binaries must be on `PATH` or in the project's `zig-out/bin`. There is no
   per-machine binary-path setting (the server command cannot reference one
   reliably); remote/WSL hosts need the tools installed there too.
