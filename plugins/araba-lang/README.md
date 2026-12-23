@@ -117,9 +117,14 @@ external command for `.ara` files, set it yourself in the user config
 - File-tree icons: Winc draws built-in glyphs per extension and plugin
   manifests cannot contribute file icons, so `.ara`/`.aon` files show the
   generic code glyph until the upstream glyph table gains an `ARA` entry
-  (DEEIX-AI/Winc#2693, PR #2694, colors derived from
-  `editors/vscode/icons/araba-file.svg`). The plugin's Run button already
-  uses the proper Araba icon from `icons/araba.svg`.
+  (DEEIX-AI/Winc#2693, PR #2694; glyph colors taken from the canonical
+  Araba bird artwork in
+  [SOG-web/zed-charmed-icons](https://github.com/SOG-web/zed-charmed-icons)
+  — `ara` plain bird for source, gear badge for `araba.aon`, padlock for
+  `araba.lock`, tag for `version.aon`, hammer for `build.ara`).
+  The plugin's Run button uses that artwork directly (`icons/araba.svg`,
+  the `base` variant, MIT-licensed from the charmed-icons fork; see the
+  attribution comment in the file).
 - Binaries must be on `PATH` or in the project's `zig-out/bin`. There is no
   per-machine binary-path setting (the server command cannot reference one
   reliably); remote/WSL hosts need the tools installed there too.
