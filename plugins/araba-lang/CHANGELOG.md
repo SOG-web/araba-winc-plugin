@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- File icons via `contributes.fileIcons` (Winc builds containing
+  DEEIX-AI/Winc#1941): the charmed-icons bird set for `.ara`, `.aon`,
+  `araba.aon`, `araba.lock`, `version.aon`, and `build.ara`. Older Winc
+  versions ignore the key and show their generic glyph.
+- Requirements restructured per registry review: the blanket top-level
+  `requires` (araba + araba-lsp + araba-dap) blocked commands and the
+  server when any one tool was missing. Each command now requires only
+  `araba`; the server and debugger degrade gracefully (not-found status /
+  launch error) when their binaries are absent.
+
 ## 0.2.0
 
 - Consolidated permissions to the single bare `process` permission.

@@ -8,9 +8,19 @@ and snippets for the final syntax.
 
 ## Requirements
 
-The plugin starts `araba`, `araba-lsp`, and (only when debugging)
-`araba-dap`. They are looked up in the project's `zig-out/bin` folder first
-(`localBin`), then on `PATH`. Build them from the Araba repository:
+Highlighting, file icons, and snippets work with no binaries installed.
+The language server, commands, and debugger additionally need the `araba`
+tools, which are not yet available as a public download (the Araba
+repository is private); build them from a checkout if you have one:
+
+- `araba-lsp` and `araba-dap` are looked up in the project's `zig-out/bin`
+  folder first (`localBin`), then on `PATH`. If they are absent the server
+  shows as not found and debugging fails to launch — nothing else breaks.
+- Commands start `araba` from `PATH` only (commands have no `localBin`)
+  and declare a per-command requirement on `araba`, so a missing compiler
+  disables just that command.
+
+Build them from the Araba repository:
 
 ```sh
 zig build                 # zig-out/bin/araba, araba-lsp, araba-dap
@@ -92,6 +102,15 @@ locals; the `debugger` launch argument (`gdb`/`lldb-dap`) or the
 `ARABA_DEBUGGER` environment variable selects the backend engine. Variable
 editing is not offered by `araba-dap` (see `docs/build/debugging.mdx`).
 
+## File icons
+
+With a Winc build containing [DEEIX-AI/Winc#1941](https://github.com/DEEIX-AI/Winc/pull/1941)
+(post-0.3.1030), the plugin contributes the charmed-icons bird set
+(`icons/*.svg`, MIT, see the attribution in each file): plain bird for
+`.ara`, bird+gear for `.aon`, gear badge for `araba.aon`, padlock for
+`araba.lock`, tag for `version.aon`, hammer for `build.ara`. Older Winc
+versions ignore `fileIcons` and show their generic glyph.
+
 ## Snippets
 
 `snippets/araba.json` expands `fn`, `pubfn`/`pfn`, `test`, `struct`, and
@@ -114,17 +133,13 @@ external command for `.ara` files, set it yourself in the user config
 
 ## Known limits
 
-- File-tree icons: Winc draws built-in glyphs per extension and plugin
-  manifests cannot contribute file icons, so `.ara`/`.aon` files show the
-  generic code glyph until the upstream glyph table gains an `ARA` entry
-  (DEEIX-AI/Winc#2693, PR #2694; glyph colors taken from the canonical
-  Araba bird artwork in
+- File icons need a Winc build containing DEEIX-AI/Winc#1941
+  (post-0.3.1030); older builds ignore `fileIcons` (validator warning
+  only) and show the generic code glyph. The earlier upstream-glyph
+  approach (issue #2693 / PR #2694) was closed unmerged in favour of this
+  plugin contribution. Icons are the `base` variant from
   [SOG-web/zed-charmed-icons](https://github.com/SOG-web/zed-charmed-icons)
-  — `ara` plain bird for source, gear badge for `araba.aon`, padlock for
-  `araba.lock`, tag for `version.aon`, hammer for `build.ara`).
-  The plugin's Run button uses that artwork directly (`icons/araba.svg`,
-  the `base` variant, MIT-licensed from the charmed-icons fork; see the
-  attribution comment in the file).
+  (MIT; attribution in each SVG). The Run button uses `icons/araba.svg`.
 - Binaries must be on `PATH` or in the project's `zig-out/bin`. There is no
   per-machine binary-path setting (the server command cannot reference one
   reliably); remote/WSL hosts need the tools installed there too.

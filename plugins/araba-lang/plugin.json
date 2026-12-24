@@ -4,9 +4,9 @@
   "type": "declarative",
   "id": "araba.lang",
   "name": "Araba",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "winc": ">=0.3.978",
-  "description": "Language support for Araba \u2014 .ara/.aon registration, araba-lsp, check/build/run/test commands",
+  "description": "Language support for Araba \u2014 .ara/.aon highlighting, file icons and snippets; araba-lsp, commands and debugger activate when the araba tools are installed",
   "license": "MIT",
   "permissions": [
     "process"
@@ -20,20 +20,6 @@
       "message": 1
     }
   },
-  "requires": [
-    {
-      "program": "araba",
-      "message": "The araba compiler is required for the check, build, run and test commands. Install Araba and put araba on PATH."
-    },
-    {
-      "program": "araba-lsp",
-      "message": "The araba-lsp language server is required for diagnostics and editor features. Install Araba and put araba-lsp on PATH."
-    },
-    {
-      "program": "araba-dap",
-      "message": "The araba-dap debug adapter is required only for debugging. Install Araba and put araba-dap on PATH."
-    }
-  ],
   "contributes": {
     "languages": [
       {
@@ -70,6 +56,44 @@
         "folding": {
           "imports": "^\\s*const\\s+[A-Za-z_]\\w*\\s*=\\s*@import\\("
         }
+      }
+    ],
+    "fileIcons": [
+      {
+        "icon": "icons/ara.svg",
+        "extensions": [
+          "ara"
+        ]
+      },
+      {
+        "icon": "icons/aon.svg",
+        "extensions": [
+          "aon"
+        ]
+      },
+      {
+        "icon": "icons/araba.svg",
+        "fileNames": [
+          "araba.aon"
+        ]
+      },
+      {
+        "icon": "icons/araba-lock.svg",
+        "fileNames": [
+          "araba.lock"
+        ]
+      },
+      {
+        "icon": "icons/version.svg",
+        "fileNames": [
+          "version.aon"
+        ]
+      },
+      {
+        "icon": "icons/build.svg",
+        "fileNames": [
+          "build.ara"
+        ]
       }
     ],
     "languageServers": [
@@ -115,7 +139,13 @@
             "ara"
           ]
         },
-        "problemPattern": "araba"
+        "problemPattern": "araba",
+        "requires": [
+          {
+            "program": "araba",
+            "message": "Araba is required for this command. Install Araba and put araba on PATH."
+          }
+        ]
       },
       {
         "id": "check-file",
@@ -135,7 +165,13 @@
             "aon"
           ]
         },
-        "problemPattern": "araba"
+        "problemPattern": "araba",
+        "requires": [
+          {
+            "program": "araba",
+            "message": "Araba is required for this command. Install Araba and put araba on PATH."
+          }
+        ]
       },
       {
         "id": "check",
@@ -153,7 +189,13 @@
             "araba.aon"
           ]
         },
-        "problemPattern": "araba"
+        "problemPattern": "araba",
+        "requires": [
+          {
+            "program": "araba",
+            "message": "Araba is required for this command. Install Araba and put araba on PATH."
+          }
+        ]
       },
       {
         "id": "build",
@@ -171,7 +213,13 @@
             "araba.aon"
           ]
         },
-        "problemPattern": "araba"
+        "problemPattern": "araba",
+        "requires": [
+          {
+            "program": "araba",
+            "message": "Araba is required for this command. Install Araba and put araba on PATH."
+          }
+        ]
       },
       {
         "id": "build-run",
@@ -190,7 +238,13 @@
             "araba.aon"
           ]
         },
-        "problemPattern": "araba"
+        "problemPattern": "araba",
+        "requires": [
+          {
+            "program": "araba",
+            "message": "Araba is required for this command. Install Araba and put araba on PATH."
+          }
+        ]
       },
       {
         "id": "test",
@@ -209,7 +263,13 @@
             "araba.aon"
           ]
         },
-        "problemPattern": "araba"
+        "problemPattern": "araba",
+        "requires": [
+          {
+            "program": "araba",
+            "message": "Araba is required for this command. Install Araba and put araba on PATH."
+          }
+        ]
       }
     ],
     "keybindings": [
